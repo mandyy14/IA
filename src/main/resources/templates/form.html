@@ -1,0 +1,99 @@
+<!--/*@thymesVar id="character" type="org.example.aicaracter.AiCharacter"*/-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-theme="corporate">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title th:text="#{title.new}">New Character</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen bg-base-200">
+<div class="navbar bg-base-100 shadow">
+    <div class="navbar-start">
+        <a href="/characters" class="btn btn-ghost text-xl" th:text="#{nav.characters}">Characters</a>
+    </div>
+    <div class="navbar-center">
+        <div class="join">
+            <a class="btn join-item" href="?lang=pt_BR">PT</a>
+            <a class="btn join-item" href="?lang=en_US">EN</a>
+            <a class="btn join-item" href="?lang=es_ES">ES</a>
+        </div>
+    </div>
+</div>
+
+<main class="container mx-auto p-4 md:p-6">
+    <div class="card bg-base-100 shadow max-w-3xl mx-auto">
+        <div class="card-body">
+            <h2 class="card-title" th:text="#{title.new}">New Character</h2>
+
+            <form th:action="@{/characters/new}" th:object="${character}" method="post" class="grid gap-4">
+                <!-- Name -->
+                <label class="form-control">
+                    <div class="label"><span class="label-text" th:text="#{label.name}">Name</span></div>
+                    <input th:field="*{name}" class="input input-bordered" placeholder="Nova-Prime" />
+                    <div class="label" th:if="${#fields.hasErrors('name')}">
+                        <span class="label-text-alt text-error" th:errors="*{name}">error</span>
+                    </div>
+                </label>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Species -->
+                    <label class="form-control">
+                        <div class="label"><span class="label-text" th:text="#{label.species}">Species</span></div>
+                        <select th:field="*{species}" class="select select-bordered">
+                            <option value="" disabled th:text="#{placeholder.select}">Select…</option>
+                            <option th:each="sp : ${speciesOptions}" th:value="${sp}" th:text="${sp}">HUMAN</option>
+                        </select>
+                        <div class="label" th:if="${#fields.hasErrors('species')}">
+                            <span class="label-text-alt text-error" th:errors="*{species}">error</span>
+                        </div>
+                    </label>
+
+                    <!-- Starting Level -->
+                    <label class="form-control">
+                        <div class="label"><span class="label-text" th:text="#{label.level}">Starting Level</span></div>
+                        <input type="number" min="1" max="100" th:field="*{startingLevel}" class="input input-bordered" />
+                        <div class="label" th:if="${#fields.hasErrors('startingLevel')}">
+                            <span class="label-text-alt text-error" th:errors="*{startingLevel}">error</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Special Ability -->
+                <label class="form-control">
+                    <div class="label"><span class="label-text" th:text="#{label.ability}">Special Ability</span></div>
+                    <input th:field="*{specialAbility}" class="input input-bordered" placeholder="Telepathy" />
+                    <div class="label" th:if="${#fields.hasErrors('specialAbility')}">
+                        <span class="label-text-alt text-error" th:errors="*{specialAbility}">error</span>
+                    </div>
+                </label>
+
+                <!-- Bio -->
+                <label class="form-control">
+                    <div class="label"><span class="label-text" th:text="#{label.bio}">Bio</span></div>
+                    <textarea th:field="*{bio}" class="textarea textarea-bordered" rows="3" placeholder="(max 280 chars)"></textarea>
+                    <div class="label" th:if="${#fields.hasErrors('bio')}">
+                        <span class="label-text-alt text-error" th:errors="*{bio}">error</span>
+                    </div>
+                </label>
+
+                <!-- Creation Date -->
+                <label class="form-control">
+                    <div class="label"><span class="label-text" th:text="#{label.creationDate}">Creation Date</span></div>
+                    <input type="date" th:field="*{creationDate}" class="input input-bordered" />
+                    <div class="label" th:if="${#fields.hasErrors('creationDate')}">
+                        <span class="label-text-alt text-error" th:errors="*{creationDate}">error</span>
+                    </div>
+                </label>
+
+                <div class="card-actions justify-end mt-2">
+                    <a class="btn btn-ghost" href="/characters" th:text="#{action.cancel}">Cancel</a>
+                    <button class="btn btn-primary" type="submit" th:text="#{action.save}">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
